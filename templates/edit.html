@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Редактирование рецепта</h2>
+
+<form method="POST">
+
+    <p>Название:</p>
+    <input type="text" name="title" value="{{ recipe.title }}" required>
+
+    <p>Описание:</p>
+    <textarea name="description" required>{{ recipe.description }}</textarea>
+
+    <p>Время приготовления:</p>
+    <input type="number" name="cook_time" value="{{ recipe.cook_time }}" required>
+
+    <p>Кухня:</p>
+    <select name="cuisine_id">
+        {% for cuisine in cuisines %}
+            <option value="{{ cuisine.id }}"
+                {% if cuisine.id == recipe.cuisine_id %}selected{% endif %}>
+                {{ cuisine.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+    <button type="submit">Сохранить изменения</button>
+
+</form>
+
+{% endblock %}

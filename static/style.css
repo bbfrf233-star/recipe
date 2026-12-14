@@ -1,0 +1,28 @@
+.cuisines {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.cuisines a {
+    background-color: #eeeeee;
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.recipe-list {
+    display: flex;
+    gap: 20px;
+}
+
+.recipe-card {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border-radius: 10px;
+    width: 250px;
+}
+
+.recipe-card img {
+    width: 100%;
+}

@@ -1,17 +1,53 @@
+
 {% extends "base.html" %}
 
 {% block content %}
 
-    <p>Наш каталог рецептов</p>
-    {% for recipe in recipes %}
-        <h2>
-            <a href="{{ url_for('recipe_detail', id=recipe.id) }}">
-                {{ recipe.title }}
-            </a>
-        </h2>
 
-        <p>{{ recipe.description }}</p>
-        <p>Время приготовления: {{ recipe.cook_time }} минут</p>
+<h2>Выберите кухню</h2>
+
+<div class="cuisines">
+    {% for cuisine in cuisines %}
+        <a href="{{ url_for('cuisine_detail', id=cuisine.id) }}">
+            {{ cuisine.name }}
+        </a>
     {% endfor %}
+</div>
+
+<hr>
+
+<h2>Все рецепты</h2>
+
+<div class="recipe-list">
+
+    {% for recipe in recipes %}
+
+        <div class="recipe-card">
+
+            <h2>
+                <a href="{{ url_for('recipe_detail', id=recipe.id) }}">
+                    {{ recipe.title }}
+                </a>
+            </h2>
+
+            {% if recipe.photo %}
+                <img src="{{ url_for('static', filename='uploads/' + recipe.photo) }}" width="200">
+            {% endif %}
+
+            <p>{{ recipe.description }}</p>
+            <p>Время приготовления: {{ recipe.cook_time }} минут</p>
+
+            {% if recipe.author %}
+                <p>Автор: {{ recipe.author.username }}</p>
+            {% else %}
+                <p>Автор: Администратор</p>
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
 
 {% endblock %}

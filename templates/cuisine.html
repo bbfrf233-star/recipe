@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Кухня: {{ cuisine.name }}</h2>
+
+{% for recipe in recipes %}
+    <h3>
+        <a href="/recipe/{{ recipe.id }}">{{ recipe.title }}</a>
+    </h3>
+{% endfor %}
+
+<a href="/">Назад</a>
+
+{% endblock %}

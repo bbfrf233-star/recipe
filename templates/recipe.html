@@ -2,11 +2,28 @@
 
 {% block content %}
 
-    <h2>{{ recipe.title }}</h2>
-    <p>{{ recipe.description }}</p>
-    <p>Время приготовления: {{ recipe.cook_time }} минут</p>
-    <p>Кухня: {{ recipe.cuisine.name }}</p>
-    
-    <a href="/">Назад к рецептам</a>
+<h2>{{ recipe.title }}</h2>
+{% if recipe.photo %}
+<img src="{{ url_for('static', filename='uploads/' + recipe.photo) }}" width="300">
+{% endif %}
+<p>{{ recipe.description }}</p>
+<p>Время приготовления: {{ recipe.cook_time }} минут</p>
+<p>
+    Кухня:
+    <a href="/cuisine/{{ recipe.cuisine.id }}">
+        {{ recipe.cuisine.name }}
+    </a>
+</p>
+{% if session.get("user_id") == recipe.user_id %}
+<p><a href="/edit/{{ recipe.id }}">Редактировать рецепт</a></p>
+{% endif %}
+
+{% if session.get("user_id") == recipe.user_id %}
+<form action="/delete/{{ recipe.id }}" method="POST">
+    <button type="submit">Удалить рецепт</button>
+</form>
+{% endif %}
+
+<a href="/">Назад к рецептам</a>
 
 {% endblock %}
