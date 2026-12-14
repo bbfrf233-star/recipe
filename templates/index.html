@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <p>Наш каталог рецептов</p>
+    {% for recipe in recipes %}
+        <h2>
+            <a href="{{ url_for('recipe_detail', id=recipe.id) }}">
+                {{ recipe.title }}
+            </a>
+        </h2>
+
+        <p>{{ recipe.description }}</p>
+        <p>Время приготовления: {{ recipe.cook_time }} минут</p>
+    {% endfor %}
+
+{% endblock %}

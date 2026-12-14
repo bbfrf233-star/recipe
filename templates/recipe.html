@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h2>{{ recipe.title }}</h2>
+    <p>{{ recipe.description }}</p>
+    <p>Время приготовления: {{ recipe.cook_time }} минут</p>
+    <p>Кухня: {{ recipe.cuisine.name }}</p>
+    
+    <a href="/">Назад к рецептам</a>
+
+{% endblock %}

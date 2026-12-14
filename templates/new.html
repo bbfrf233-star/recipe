@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить рецепт</title>
+</head>
+<body>
+
+    <h1>Добавить рецепт</h1>
+
+    <form method="POST">
+
+        <p>Название:</p>
+        <input type="text" name="title" required>
+
+        <p>Описание:</p>
+        <textarea name="description" required></textarea>
+
+        <p>Время приготовления:</p>
+        <input type="number" name="cook_time" required>
+
+        <p>Кухня:</p>
+        <select name="cuisine_id">
+            {% for cuisine in cuisines %}
+                <option value="{{ cuisine.id }}">
+                    {{ cuisine.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+        <button type="submit">Добавить рецепт</button>
+
+    </form>
+
+    <a href="/">Назад</a>
+
+</body>
+</html>
